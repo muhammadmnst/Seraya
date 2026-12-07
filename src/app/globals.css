@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
 
   --color-primary: #0F4C3A;
   --color-secondary: #52796F;
@@ -12,4 +12,14 @@
   --color-ink: #0F172A;
   --color-ink-muted: #475569;
   --color-border: #E2E8F0;
+}
+
+:root {
+  --font-jakarta: var(--font-heading);
+  --font-inter: var(--font-sans-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
 }
