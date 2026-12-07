@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Factory, Scale, Sprout, Truck, Users } from "lucide-react";
+import { Users } from "lucide-react";
 
 const TUJUAN_USAHA = [
   {
@@ -32,25 +32,21 @@ const VALUE_CHAIN_STEPS = [
     step: "01",
     title: "PKS & Kebun Supplier",
     detail: "Pengajuan Delivery Order (DO) jangkos segar dari mitra PKS dan kebun kelapa sawit.",
-    icon: Truck,
   },
   {
     step: "02",
     title: "Timbangan Otomatis",
     detail: "Penangkapan berat bruto, tara, dan neto (kg) secara otomatis langsung dari weighbridge.",
-    icon: Scale,
   },
   {
     step: "03",
     title: "Produksi & QC",
     detail: "Fermentasi, pencacahan, pemantauan susut, rendemen, dan perhitungan HPP per batch.",
-    icon: Factory,
   },
   {
     step: "04",
     title: "Pasar B2B/B2C",
     detail: "Distribusi produk jadi ke perkebunan B2B, mitra ritel, dan konsumen akhir.",
-    icon: Sprout,
   },
 ];
 
@@ -113,15 +109,12 @@ export function CompanyProfileSection() {
               {TUJUAN_USAHA.map((item) => (
                 <div
                   key={item.number}
-                  className="rounded-xl border border-border bg-surface-muted p-4 transition-colors hover:border-[#52796F]/50"
+                  className="flex flex-col justify-start rounded-xl border border-border border-t-2 border-t-[#0F4C3A]/35 bg-surface-muted p-5 transition-colors hover:border-[#52796F]/50 hover:border-t-[#0F4C3A]"
                 >
-                  <div className="flex items-center justify-end">
-                    <CheckCircle2 className="h-4 w-4 text-[#52796F]" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-2 font-heading text-base font-semibold leading-snug text-ink">
+                  <h3 className="font-heading text-base font-semibold leading-snug text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {item.description}
                   </p>
                 </div>
@@ -141,32 +134,20 @@ export function CompanyProfileSection() {
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {VALUE_CHAIN_STEPS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="relative flex flex-col rounded-xl border border-border bg-surface-muted p-5"
-                >
-                  <div className="flex items-center justify-end">
-                    <Icon className="h-5 w-5 text-[#0F4C3A]" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-heading text-base font-semibold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                    {item.detail}
-                  </p>
-                  {idx < VALUE_CHAIN_STEPS.length - 1 && (
-                    <ArrowRight
-                      className="mt-4 hidden h-4 w-4 text-[#52796F] lg:block"
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
-              );
-            })}
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {VALUE_CHAIN_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="flex flex-col justify-start rounded-xl border border-border border-l-4 border-l-[#52796F] bg-surface-muted p-5"
+              >
+                <h3 className="font-heading text-base font-semibold leading-snug text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
