@@ -115,10 +115,7 @@ export function CompanyProfileSection() {
                   key={item.number}
                   className="rounded-xl border border-border bg-surface-muted p-4 transition-colors hover:border-[#52796F]/50"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-heading text-sm font-semibold tabular-nums text-[#0F4C3A]">
-                      {item.number}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <CheckCircle2 className="h-4 w-4 text-[#52796F]" aria-hidden="true" />
                   </div>
                   <h3 className="mt-2 font-heading text-base font-semibold leading-snug text-ink">
@@ -135,18 +132,13 @@ export function CompanyProfileSection() {
 
         {/* Subsection: Alur Rantai Nilai */}
         <div id="rantai-nilai" className="mt-12 rounded-2xl border border-border bg-white p-6 lg:p-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#52796F]">
-                Rantai Nilai Terintegrasi
-              </p>
-              <h2 className="mt-1 font-heading text-2xl font-semibold leading-[1.2] text-ink">
-                Alur Rantai Nilai (Ekonomi Sirkular Kelapa Sawit)
-              </h2>
-            </div>
-            <p className="text-sm text-ink-muted">
-              Ketertelusuran penuh dari penerimaan DO hingga penjualan produk jadi.
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#52796F]">
+              Rantai Nilai Terintegrasi
             </p>
+            <h2 className="mt-1 font-heading text-2xl font-semibold leading-[1.2] text-ink">
+              Alur Rantai Nilai (Ekonomi Sirkular Kelapa Sawit)
+            </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -157,10 +149,7 @@ export function CompanyProfileSection() {
                   key={item.step}
                   className="relative flex flex-col rounded-xl border border-border bg-surface-muted p-5"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#52796F] px-3 py-1 text-xs font-semibold tabular-nums text-white">
-                      Langkah {item.step}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <Icon className="h-5 w-5 text-[#0F4C3A]" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-heading text-base font-semibold text-ink">
