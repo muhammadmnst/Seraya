@@ -1,0 +1,1 @@
+{"content":"Recharts 3.x (latest 3.11.3) replaces legacy 2.x internals and supports React 19, while requiring explicit react-is@19 installation and 'use client' wrapper boundaries with explicit container height in Next.js App Router.","source":"web","provider":"websearch","confidence":"MEDIUM","fetched_at":"2026-12-07T13:04:27.301Z","ttl":86400000,"kind":"docs"}
