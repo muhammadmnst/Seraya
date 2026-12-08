@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { label: "Tentang Kami", href: "#tentang-kami" },
   { label: "Rantai Nilai", href: "#rantai-nilai" },
   { label: "Produk", href: "#produk" },
-  { label: "Login", href: "#login" },
 ];
 
 export function Navbar() {
@@ -38,12 +37,6 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
-          <a
-            href="#login"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0F4C3A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0B3B2D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
-          >
-            Masuk SIM
-          </a>
         </nav>
 
         <button
@@ -74,13 +67,6 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#login"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#0B3B2D]"
-            >
-              Masuk SIM
-            </a>
           </nav>
         </div>
       )}

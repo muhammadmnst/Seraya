@@ -15,6 +15,7 @@ interface ProductItem {
   pricePerKg: string;
   packSizeKg: string;
   yieldEstimate: string;
+  image: string;
   icon: typeof Leaf;
 }
 
@@ -30,6 +31,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 1.250",
     packSizeKg: "50 kg",
     yieldEstimate: "45%",
+    image: "/images/products/kompos-organik.svg",
     icon: Sprout,
   },
   {
@@ -43,6 +45,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 850",
     packSizeKg: "40 kg",
     yieldEstimate: "62%",
+    image: "/images/products/mulsa-tanaman.svg",
     icon: Layers,
   },
   {
@@ -56,6 +59,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 1.800",
     packSizeKg: "25 kg",
     yieldEstimate: "40%",
+    image: "/images/products/media-tanam.svg",
     icon: Leaf,
   },
   {
@@ -69,6 +73,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 2.600",
     packSizeKg: "20 kg",
     yieldEstimate: "32%",
+    image: "/images/products/briket-biomassa.svg",
     icon: Flame,
   },
 ];
@@ -160,9 +165,17 @@ export function ProductCatalogSection() {
               return (
                 <article
                   key={product.id}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-shadow hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
                   <div>
+                    <div className="mb-4 overflow-hidden rounded-xl border border-border/70 bg-surface-muted">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${

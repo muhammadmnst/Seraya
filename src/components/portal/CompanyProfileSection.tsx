@@ -133,12 +133,17 @@ export function CompanyProfileSection() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {VALUE_CHAIN_STEPS.map((item) => (
+            {VALUE_CHAIN_STEPS.map((item, index) => (
               <div
                 key={item.step}
-                className="flex flex-col justify-start rounded-xl border border-border border-l-4 border-l-[#52796F] bg-surface-muted p-6"
+                style={{ animationDelay: `${index * 120}ms` }}
+                className="group relative flex flex-col justify-start overflow-hidden rounded-xl border border-border border-l-4 border-l-[#52796F] bg-surface-muted p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#52796F]/60 hover:border-l-[#0F4C3A] hover:bg-white hover:shadow-md animate-[fadeSlideUp_0.5s_ease-out_both]"
               >
-                <h3 className="font-heading text-base font-semibold leading-snug text-ink">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[#0F4C3A] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+                <h3 className="font-heading text-base font-semibold leading-snug text-ink transition-colors duration-200 group-hover:text-[#0F4C3A]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
