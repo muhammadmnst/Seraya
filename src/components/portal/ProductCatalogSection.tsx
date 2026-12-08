@@ -30,7 +30,6 @@ const PRODUCTS: ProductItem[] = [
       "Pupuk kompos matang hasil fermentasi jangkos kaya unsur hara makro dan mikro untuk meningkatkan kesuburan tanah perkebunan.",
     pricePerKg: "Rp 1.250",
     packSizeKg: "50 kg",
-    yieldEstimate: "45%",
     image: "/images/products/kompos-organik.jpg",
     icon: Sprout,
   },
@@ -213,12 +212,6 @@ export function ProductCatalogSection() {
                       <dt className="text-ink-muted">Kemasan Standar</dt>
                       <dd className="font-semibold tabular-nums text-ink">
                         {product.packSizeKg}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <dt className="text-ink-muted">Estimasi Rendemen</dt>
-                      <dd className="font-semibold tabular-nums text-[#0F4C3A]">
-                        {product.yieldEstimate}
                       </dd>
                     </div>
                   </dl>
