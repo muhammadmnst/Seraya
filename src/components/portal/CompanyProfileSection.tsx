@@ -30,23 +30,21 @@ const TUJUAN_USAHA = [
 const VALUE_CHAIN_STEPS = [
   {
     step: "01",
-    title: "PKS & Kebun Supplier",
-    detail: "Pengajuan Delivery Order (DO) jangkos segar dari mitra PKS dan kebun kelapa sawit.",
+    title: "Pasokan Jangkos",
+    detail:
+      "Penerimaan tandan kosong kelapa sawit segar dari mitra PKS dan kebun melalui Delivery Order (DO) terverifikasi.",
   },
   {
     step: "02",
-    title: "Timbangan Otomatis",
-    detail: "Penangkapan berat bruto, tara, dan neto (kg) secara otomatis langsung dari weighbridge.",
+    title: "Pengolahan & Kontrol Mutu",
+    detail:
+      "Proses pencacahan, fermentasi, dan pengawasan kualitas di setiap batch untuk memastikan rendemen serta mutu produk tetap konsisten.",
   },
   {
     step: "03",
-    title: "Produksi & QC",
-    detail: "Fermentasi, pencacahan, pemantauan susut, rendemen, dan perhitungan HPP per batch.",
-  },
-  {
-    step: "04",
-    title: "Pasar B2B/B2C",
-    detail: "Distribusi produk jadi ke perkebunan B2B, mitra ritel, dan konsumen akhir.",
+    title: "Distribusi Produk Jadi",
+    detail:
+      "Penyaluran kompos, mulsa, media tanam, dan briket biomassa siap pakai ke mitra perkebunan, ritel, maupun konsumen akhir.",
   },
 ];
 
@@ -127,18 +125,18 @@ export function CompanyProfileSection() {
         <div id="rantai-nilai" className="mt-12 rounded-2xl border border-border bg-white p-6 lg:p-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-[#52796F]">
-              Rantai Nilai Terintegrasi
+              Alur Produksi
             </p>
             <h2 className="mt-1 font-heading text-2xl font-semibold leading-[1.2] text-ink">
               Alur Rantai Nilai (Ekonomi Sirkular Kelapa Sawit)
             </h2>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {VALUE_CHAIN_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="flex flex-col justify-start rounded-xl border border-border border-l-4 border-l-[#52796F] bg-surface-muted p-5"
+                className="flex flex-col justify-start rounded-xl border border-border border-l-4 border-l-[#52796F] bg-surface-muted p-6"
               >
                 <h3 className="font-heading text-base font-semibold leading-snug text-ink">
                   {item.title}
