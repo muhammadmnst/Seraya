@@ -81,6 +81,12 @@ export function ReportsClient({
   initialDate,
   initialStart,
   initialEnd,
+  initialSupplierId,
+  initialCustomerId,
+  initialProductId,
+  suppliers,
+  customers,
+  products,
   kpi,
   weighbridgeRows,
   productionRows,
@@ -92,6 +98,12 @@ export function ReportsClient({
   initialDate: string;
   initialStart: string;
   initialEnd: string;
+  initialSupplierId: string;
+  initialCustomerId: string;
+  initialProductId: string;
+  suppliers: { id: string; name: string }[];
+  customers: { id: string; name: string }[];
+  products: { id: string; name: string }[];
   kpi: {
     totalRawKg: number;
     totalOutputKg: number;
@@ -111,6 +123,9 @@ export function ReportsClient({
   const [singleDate, setSingleDate] = useState(initialDate);
   const [startDate, setStartDate] = useState(initialStart);
   const [endDate, setEndDate] = useState(initialEnd);
+  const [supplierId, setSupplierId] = useState(initialSupplierId);
+  const [customerId, setCustomerId] = useState(initialCustomerId);
+  const [productId, setProductId] = useState(initialProductId);
   const [activeTab, setActiveTab] = useState<
     "raw" | "production" | "inventory" | "finance"
   >("raw");
@@ -119,7 +134,10 @@ export function ReportsClient({
     nextMode: "range" | "single",
     nextSingle: string,
     nextStart: string,
-    nextEnd: string
+    nextEnd: string,
+    nextSupplier = supplierId,
+    nextCustomer = customerId,
+    nextProduct = productId
   ) {
     const params = new URLSearchParams();
     params.set("mode", nextMode);
@@ -129,7 +147,17 @@ export function ReportsClient({
       params.set("start", nextStart);
       params.set("end", nextEnd);
     }
+    if (nextSupplier) params.set("supplierId", nextSupplier);
+    if (nextCustomer) params.set("customerId", nextCustomer);
+    if (nextProduct) params.set("productId", nextProduct);
     router.push(`/dashboard/reports?${params.toString()}`);
+  }
+
+  function handleResetFilters() {
+    setSupplierId("");
+    setCustomerId("");
+    setProductId("");
+    applyFilter(mode, singleDate, startDate, endDate, "", "", "");
   }
 
   function applyPreset(days: number) {
@@ -337,6 +365,75 @@ export function ReportsClient({
             >
               <Printer className="h-4 w-4 text-[#0F4C3A]" />
               <span>Cetak</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 border-t border-[#E2E8F0] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label className="block text-xs font-semibold text-[#475569]">Supplier PKS</label>
+            <select
+              value={supplierId}
+              onChange={(e) => {
+                setSupplierId(e.target.value);
+                applyFilter(mode, singleDate, startDate, endDate, e.target.value, customerId, productId);
+              }}
+              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#0F172A] focus:border-[#0F4C3A] focus:outline-none"
+            >
+              <option value="">Semua Supplier</option>
+              {suppliers.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#475569]">Customer</label>
+            <select
+              value={customerId}
+              onChange={(e) => {
+                setCustomerId(e.target.value);
+                applyFilter(mode, singleDate, startDate, endDate, supplierId, e.target.value, productId);
+              }}
+              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#0F172A] focus:border-[#0F4C3A] focus:outline-none"
+            >
+              <option value="">Semua Customer</option>
+              {customers.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#475569]">Produk</label>
+            <select
+              value={productId}
+              onChange={(e) => {
+                setProductId(e.target.value);
+                applyFilter(mode, singleDate, startDate, endDate, supplierId, customerId, e.target.value);
+              }}
+              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm text-[#0F172A] focus:border-[#0F4C3A] focus:outline-none"
+            >
+              <option value="">Semua Produk</option>
+              {products.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-[#E2E8F0] px-3.5 text-xs font-semibold text-[#475569] hover:bg-slate-50 hover:text-[#0F172A]"
+            >
+              Reset Filter
             </button>
           </div>
         </div>

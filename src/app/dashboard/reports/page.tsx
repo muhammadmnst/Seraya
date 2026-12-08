@@ -6,7 +6,15 @@ import { ReportsClient } from "@/components/dashboard/ReportsClient";
 export default async function ReportsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string; date?: string; start?: string; end?: string }>;
+  searchParams: Promise<{
+    mode?: string;
+    date?: string;
+    start?: string;
+    end?: string;
+    supplierId?: string;
+    customerId?: string;
+    productId?: string;
+  }>;
 }) {
   await requireRole(INTERNAL_ROLES);
   const sp = await searchParams;
@@ -21,32 +29,66 @@ export default async function ReportsPage({
   const singleDate = sp.date || defaultEnd;
   const startStr = mode === "single" ? singleDate : sp.start || defaultStart;
   const endStr = mode === "single" ? singleDate : sp.end || defaultEnd;
+  const supplierId = sp.supplierId || "";
+  const customerId = sp.customerId || "";
+  const productId = sp.productId || "";
 
   const startDt = new Date(`${startStr}T00:00:00.000Z`);
   const endDt = new Date(`${endStr}T23:59:59.999Z`);
 
-  const [weighbridgeLogs, rawInputs, batches, movements, orders, expenses] = await Promise.all([
+  const [
+    suppliers,
+    customers,
+    products,
+    weighbridgeLogs,
+    rawInputs,
+    batches,
+    movements,
+    orders,
+    expenses,
+  ] = await Promise.all([
+    prisma.supplier.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
+    prisma.customer.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
+    prisma.product.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
     prisma.weighbridgeLog.findMany({
-      where: { weighed_at: { gte: startDt, lte: endDt } },
+      where: {
+        weighed_at: { gte: startDt, lte: endDt },
+        ...(supplierId ? { delivery_order: { supplier_id: supplierId } } : {}),
+      },
       include: { delivery_order: { include: { supplier: { select: { name: true } } } } },
       orderBy: { weighed_at: "desc" },
     }),
     prisma.rawMaterialInput.findMany({
-      where: { created_at: { gte: startDt, lte: endDt } },
+      where: {
+        created_at: { gte: startDt, lte: endDt },
+        ...(supplierId
+          ? { weighbridge_log: { delivery_order: { supplier_id: supplierId } } }
+          : {}),
+      },
       select: { raw_material_cost: true, transport_cost: true },
     }),
     prisma.productionBatch.findMany({
-      where: { created_at: { gte: startDt, lte: endDt } },
+      where: {
+        created_at: { gte: startDt, lte: endDt },
+        ...(productId ? { product_id: productId } : {}),
+      },
       include: { product: { select: { name: true } } },
       orderBy: { created_at: "desc" },
     }),
     prisma.inventoryMovement.findMany({
-      where: { created_at: { gte: startDt, lte: endDt } },
+      where: {
+        created_at: { gte: startDt, lte: endDt },
+        ...(productId ? { product_id: productId } : {}),
+      },
       include: { product: { select: { name: true } } },
       orderBy: { created_at: "desc" },
     }),
     prisma.order.findMany({
-      where: { created_at: { gte: startDt, lte: endDt } },
+      where: {
+        created_at: { gte: startDt, lte: endDt },
+        ...(customerId ? { customer_id: customerId } : {}),
+        ...(productId ? { product_id: productId } : {}),
+      },
       include: {
         customer: { select: { name: true } },
         product: { select: { name: true } },
@@ -90,6 +132,12 @@ export default async function ReportsPage({
         initialDate={singleDate}
         initialStart={startStr}
         initialEnd={endStr}
+        initialSupplierId={supplierId}
+        initialCustomerId={customerId}
+        initialProductId={productId}
+        suppliers={suppliers}
+        customers={customers}
+        products={products}
         kpi={{
           totalRawKg,
           totalOutputKg,
