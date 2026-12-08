@@ -31,7 +31,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 1.250",
     packSizeKg: "50 kg",
     yieldEstimate: "45%",
-    image: "/images/products/kompos-organik.svg",
+    image: "/images/products/kompos-organik.jpg",
     icon: Sprout,
   },
   {
@@ -45,7 +45,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 850",
     packSizeKg: "40 kg",
     yieldEstimate: "62%",
-    image: "/images/products/mulsa-tanaman.svg",
+    image: "/images/products/mulsa-tanaman.jpg",
     icon: Layers,
   },
   {
@@ -59,7 +59,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 1.800",
     packSizeKg: "25 kg",
     yieldEstimate: "40%",
-    image: "/images/products/media-tanam.svg",
+    image: "/images/products/media-tanam.jpg",
     icon: Leaf,
   },
   {
@@ -73,7 +73,7 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 2.600",
     packSizeKg: "20 kg",
     yieldEstimate: "32%",
-    image: "/images/products/briket-biomassa.svg",
+    image: "/images/products/briket-biomassa.jpg",
     icon: Flame,
   },
 ];
