@@ -17,9 +17,6 @@ export default function HomePage() {
           <p className="font-semibold text-ink">
             &copy; {new Date().getFullYear()} PT SERAYA JANGKOS — SIM Produksi &amp; Bisnis
           </p>
-          <p>
-            Jangkos Bernilai, Lingkungan Lestari, Masa Depan Berseri bersama SERAYA
-          </p>
         </div>
       </footer>
     </div>
