@@ -1,4 +1,4 @@
-import { ArrowRight, Recycle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Recycle } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -39,8 +39,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+        <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white/95">
               <Recycle className="h-4 w-4 text-emerald-200" aria-hidden="true" />
               <span>Ekonomi Sirkular Limbah Kelapa Sawit</span>
@@ -70,39 +69,6 @@ export function HeroSection() {
               </a>
             </div>
           </div>
-
-          <div className="lg:col-span-4">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-emerald-100">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-heading text-sm font-semibold text-white">
-                    Ketertelusuran End-to-End
-                  </p>
-                  <p className="text-xs text-emerald-100/80">
-                    Timbangan Otomatis &amp; HPP Real-Time
-                  </p>
-                </div>
-              </div>
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-4">
-                <div>
-                  <dt className="text-xs text-emerald-100/80">Produk Olahan</dt>
-                  <dd className="mt-1 font-heading text-2xl font-semibold tabular-nums text-white">
-                    4
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-emerald-100/80">Integrasi Peran</dt>
-                  <dd className="mt-1 font-heading text-2xl font-semibold tabular-nums text-white">
-                    7 Role
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
