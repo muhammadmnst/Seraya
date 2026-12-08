@@ -116,7 +116,7 @@ export default async function ReportsPage({
           outputKg: Number(b.net_output_kg),
           shrinkagePct: Number(b.shrinkage_pct),
           yieldPct: Number(b.yield_pct),
-          hppPerKg: Number(b.hpp_per_kg),
+          hppPerKg: Number(b.calculated_hpp_per_unit),
           createdAt: b.created_at.toISOString(),
         }))}
         inventoryRows={movements.map((m) => ({
