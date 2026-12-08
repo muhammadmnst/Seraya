@@ -11,6 +11,7 @@ import {
   Factory,
   Warehouse,
   Receipt,
+  ShieldCheck,
   Menu,
   X,
   Leaf,
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/production", label: "Produksi & QC", icon: Factory },
   { href: "/dashboard/inventory", label: "Inventori Gudang", icon: Warehouse },
   { href: "/dashboard/sales", label: "Penjualan & Biaya", icon: Receipt },
+  { href: "/dashboard/settings", label: "Pengaturan Akun", icon: ShieldCheck },
 ];
 
 export function DashboardShell({
