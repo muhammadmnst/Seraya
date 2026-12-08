@@ -14,7 +14,7 @@ interface ProductItem {
   description: string;
   pricePerKg: string;
   packSizeKg: string;
-  yieldEstimate: string;
+  yieldEstimate?: string;
   image: string;
   icon: typeof Leaf;
 }
