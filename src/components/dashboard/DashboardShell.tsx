@@ -19,7 +19,7 @@ import {
 import { LogoutButton } from "@/components/logout-button";
 
 const ROLE_LABELS: Record<string, string> = {
-  DIREKTUR: "Direktur Utama",
+  DIREKTUR: "Administrator",
   KEPALA_PRODUKSI: "Kepala Produksi",
   PETUGAS_PRODUKSI: "Petugas Produksi",
   PETUGAS_GUDANG: "Petugas Gudang",

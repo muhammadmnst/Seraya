@@ -6,7 +6,7 @@ import { ExecutiveCharts } from "@/components/dashboard/ExecutiveCharts";
 import { Users, Truck, Scale, Factory, Warehouse, Receipt } from "lucide-react";
 
 const ROLE_LABELS: Record<string, string> = {
-  DIREKTUR: "Direktur Utama",
+  DIREKTUR: "Administrator",
   KEPALA_PRODUKSI: "Kepala Produksi",
   PETUGAS_PRODUKSI: "Petugas Produksi",
   PETUGAS_GUDANG: "Petugas Gudang",

@@ -14,7 +14,7 @@ type UserRow = {
 const ROLE_GROUPS = [
   {
     role: "DIREKTUR",
-    label: "Direktur Utama",
+    label: "Administrator",
     access: "Akses penuh seluruh modul, persetujuan strategis, dan manajemen akun user.",
   },
   {
