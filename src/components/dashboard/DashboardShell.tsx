@@ -11,6 +11,7 @@ import {
   Factory,
   Warehouse,
   Receipt,
+  FileBarChart2,
   ShieldCheck,
   Menu,
   X,
@@ -35,6 +36,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/production", label: "Produksi & QC", icon: Factory },
   { href: "/dashboard/inventory", label: "Inventori Gudang", icon: Warehouse },
   { href: "/dashboard/sales", label: "Penjualan & Biaya", icon: Receipt },
+  { href: "/dashboard/reports", label: "Laporan", icon: FileBarChart2 },
   { href: "/dashboard/settings", label: "Pengaturan Akun", icon: ShieldCheck },
 ];
 
