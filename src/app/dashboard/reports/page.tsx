@@ -116,7 +116,7 @@ export default async function ReportsPage({
           outputKg: Number(b.net_output_kg),
           shrinkagePct: Number(b.shrinkage_pct),
           yieldPct: Number(b.yield_pct),
-          hppPerKg: Number(b.hpp_per_unit),
+          hppPerKg: Number(b.hpp_per_kg),
           createdAt: b.created_at.toISOString(),
         }))}
         inventoryRows={movements.map((m) => ({
@@ -124,7 +124,7 @@ export default async function ReportsPage({
           itemName: m.product?.name ?? m.item_type,
           movementType: m.movement_type,
           quantityKg: Number(m.quantity_kg),
-          referenceNote: m.notes ?? m.reference_type,
+          referenceNote: m.notes ?? m.reference_code,
           createdAt: m.created_at.toISOString(),
         }))}
         orderRows={orders.map((o) => ({
@@ -134,7 +134,7 @@ export default async function ReportsPage({
           productName: o.product.name,
           quantityKg: Number(o.quantity_kg),
           totalPrice: Number(o.total_price),
-          status: o.status,
+          status: o.payment_status,
           createdAt: o.created_at.toISOString(),
         }))}
         expenseRows={expenses.map((e) => ({
