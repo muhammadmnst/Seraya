@@ -67,7 +67,9 @@ export function DashboardShell({
         </div>
 
         <nav className="space-y-1 px-3 py-4">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter(
+            (item) => item.href !== "/dashboard/settings" || user.role === "DIREKTUR"
+          ).map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (

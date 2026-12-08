@@ -18,9 +18,9 @@ export async function PATCH(
 ) {
   const cookieStore = await cookies();
   const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
-  if (!session || (session.role !== "DIREKTUR" && session.role !== "ADMIN_KEUANGAN")) {
+  if (!session || session.role !== "DIREKTUR") {
     return NextResponse.json(
-      { error: "Hanya Direktur atau Admin Keuangan yang dapat mengubah akun." },
+      { error: "Hanya Administrator yang dapat mengubah akun." },
       { status: 403 }
     );
   }

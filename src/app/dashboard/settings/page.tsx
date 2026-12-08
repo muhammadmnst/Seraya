@@ -1,10 +1,9 @@
-import { INTERNAL_ROLES } from "@/lib/auth";
 import { requireRole } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
 import { SettingsClient } from "@/components/dashboard/SettingsClient";
 
 export default async function SettingsPage() {
-  const session = await requireRole(INTERNAL_ROLES);
+  const session = await requireRole(["DIREKTUR"]);
 
   const users = await prisma.user.findMany({
     select: {
@@ -35,7 +34,7 @@ export default async function SettingsPage() {
           Pengaturan Akun &amp; Grup Autentikasi
         </h1>
         <p className="mt-1 text-sm text-[#475569]">
-          Kelola akun pengguna internal/supplier serta pengelompokan hak akses (RBAC) pada SIM PT
+          Kelola akun pengguna internal/supplier serta pengelompokan hak akses pada SIM PT
           SERAYA JANGKOS.
         </p>
       </div>

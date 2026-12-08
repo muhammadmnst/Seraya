@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { SESSION_COOKIE_NAME, verifySessionToken, INTERNAL_ROLES } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { UserRole } from "@prisma/client";
 
 const createUserSchema = z.object({
@@ -16,8 +16,8 @@ const createUserSchema = z.object({
 export async function GET() {
   const cookieStore = await cookies();
   const user = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
-  if (!user || !INTERNAL_ROLES.includes(user.role)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user || user.role !== "DIREKTUR") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const users = await prisma.user.findMany({
@@ -38,9 +38,9 @@ export async function GET() {
 export async function POST(request: Request) {
   const cookieStore = await cookies();
   const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
-  if (!session || (session.role !== "DIREKTUR" && session.role !== "ADMIN_KEUANGAN")) {
+  if (!session || session.role !== "DIREKTUR") {
     return NextResponse.json(
-      { error: "Hanya Direktur atau Admin Keuangan yang dapat menambah akun." },
+      { error: "Hanya Administrator yang dapat menambah akun." },
       { status: 403 }
     );
   }
