@@ -52,7 +52,7 @@ export default async function DashboardPage() {
       orderBy: { created_at: "asc" },
     }),
     prisma.product.findMany({
-      select: { id: true, name: true, category: true },
+      select: { id: true, name: true, target_segment: true },
       orderBy: { name: "asc" },
     }),
     prisma.order.findMany({ select: { total_price: true } }),
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
     const targetKg = productBatches.reduce((s, b) => s + Number(b.allocated_weight_kg) * 0.5, 0);
     return {
       produk: p.name,
-      kategori: p.category,
+      kategori: p.target_segment,
       targetKg,
       realisasiKg,
     };
