@@ -32,19 +32,28 @@ const fmtRp = (n: number) =>
 export default async function DashboardPage() {
   const session = await requireRole(INTERNAL_ROLES);
 
-  const [rawInputs, batches, orders, expenses] = await Promise.all([
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 29);
+  thirtyDaysAgo.setHours(0, 0, 0, 0);
+
+  const [rawInputs, batches, products, orders, expenses] = await Promise.all([
     prisma.rawMaterialInput.findMany({
       select: { weight_kg: true, raw_material_cost: true, transport_cost: true },
     }),
     prisma.productionBatch.findMany({
       select: {
         batch_number: true,
+        product_id: true,
         allocated_weight_kg: true,
         net_output_kg: true,
         yield_pct: true,
+        created_at: true,
       },
       orderBy: { created_at: "asc" },
-      take: 8,
+    }),
+    prisma.product.findMany({
+      select: { id: true, name: true, category: true },
+      orderBy: { name: "asc" },
     }),
     prisma.order.findMany({ select: { total_price: true } }),
     prisma.operationalExpense.findMany({ select: { amount: true } }),
@@ -63,17 +72,41 @@ export default async function DashboardPage() {
   const totalRevenue = orders.reduce((s, o) => s + Number(o.total_price), 0);
   const totalExpenses = expenses.reduce((s, e) => s + Number(e.amount), 0);
 
-  const productionData = batches.map((b) => ({
-    batch: b.batch_number.slice(-7),
-    inputKg: Number(b.allocated_weight_kg),
-    outputKg: Number(b.net_output_kg),
-  }));
+  const productRealization = products.map((p) => {
+    const productBatches = batches.filter((b) => b.product_id === p.id);
+    const realisasiKg = productBatches.reduce((s, b) => s + Number(b.net_output_kg), 0);
+    const targetKg = productBatches.reduce((s, b) => s + Number(b.allocated_weight_kg) * 0.5, 0);
+    return {
+      produk: p.name,
+      kategori: p.category,
+      targetKg,
+      realisasiKg,
+    };
+  });
 
-  const financeData = [
-    { label: "Pendapatan Penjualan", amount: totalRevenue },
-    { label: "Pembelian & Angkut Bahan", amount: totalRawCost },
-    { label: "Biaya Operasional", amount: totalExpenses },
-  ];
+  const dayMap = new Map<string, { hari: string; kompos: number; mulsa: number; mediaTanam: number; briket: number }>();
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(thirtyDaysAgo);
+    d.setDate(thirtyDaysAgo.getDate() + i);
+    const key = d.toISOString().slice(0, 10);
+    const label = d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    dayMap.set(key, { hari: label, kompos: 0, mulsa: 0, mediaTanam: 0, briket: 0 });
+  }
+
+  const productNameById = new Map(products.map((p) => [p.id, p.name.toLowerCase()]));
+  for (const b of batches) {
+    const key = b.created_at.toISOString().slice(0, 10);
+    const entry = dayMap.get(key);
+    if (!entry) continue;
+    const pName = productNameById.get(b.product_id) ?? "";
+    const out = Number(b.net_output_kg);
+    if (pName.includes("kompos")) entry.kompos += out;
+    else if (pName.includes("mulsa")) entry.mulsa += out;
+    else if (pName.includes("media")) entry.mediaTanam += out;
+    else if (pName.includes("briket")) entry.briket += out;
+  }
+
+  const dailyTrend = Array.from(dayMap.values());
 
   return (
     <div className="space-y-6">
@@ -136,7 +169,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* Charts */}
-      <ExecutiveCharts productionData={productionData} financeData={financeData} />
+      <ExecutiveCharts productRealization={productRealization} dailyTrend={dailyTrend} />
 
       {/* Quick Links */}
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">

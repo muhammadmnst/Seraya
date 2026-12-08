@@ -12,66 +12,30 @@ import {
 } from "recharts";
 import { TrendingUp, ClipboardCheck } from "lucide-react";
 
-type BatchChartPoint = {
-  batch: string;
-  inputKg: number;
-  outputKg: number;
+export type ProductRealizationRow = {
+  produk: string;
+  kategori: string;
+  targetKg: number;
+  realisasiKg: number;
 };
 
-type FinanceChartPoint = {
-  label: string;
-  amount: number;
+export type DailyTrendPoint = {
+  hari: string;
+  kompos: number;
+  mulsa: number;
+  mediaTanam: number;
+  briket: number;
 };
-
-const DAILY_TREND_30_DAYS = Array.from({ length: 30 }, (_, i) => {
-  const day = i + 1;
-  const wave = Math.sin(i * 0.45);
-  const wave2 = Math.cos(i * 0.35);
-  return {
-    hari: `${day} Des`,
-    kompos: Math.round(420 + wave * 45 + (i % 4) * 12),
-    mulsa: Math.round(310 + wave2 * 35 + (i % 3) * 10),
-    mediaTanam: Math.round(240 + wave * 28 + (i % 5) * 8),
-    briket: Math.round(160 + wave2 * 22 + (i % 3) * 7),
-  };
-});
-
-const PRODUCT_REALIZATION = [
-  {
-    produk: "Kompos Organik Jangkos",
-    kategori: "Pupuk Organik Padat",
-    targetKg: 13000,
-    realisasiKg: DAILY_TREND_30_DAYS.reduce((s, d) => s + d.kompos, 0),
-  },
-  {
-    produk: "Mulsa Tanaman",
-    kategori: "Penutup Tanah Organik",
-    targetKg: 9500,
-    realisasiKg: DAILY_TREND_30_DAYS.reduce((s, d) => s + d.mulsa, 0),
-  },
-  {
-    produk: "Media Tanam",
-    kategori: "Hortikultura & Pembibitan",
-    targetKg: 7500,
-    realisasiKg: DAILY_TREND_30_DAYS.reduce((s, d) => s + d.mediaTanam, 0),
-  },
-  {
-    produk: "Briket Biomassa",
-    kategori: "Energi Terbarukan",
-    targetKg: 5000,
-    realisasiKg: DAILY_TREND_30_DAYS.reduce((s, d) => s + d.briket, 0),
-  },
-];
 
 const fmtKg = (n: number) =>
-  new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 }).format(n);
 
 export function ExecutiveCharts({
-  productionData: _productionData,
-  financeData: _financeData,
+  productRealization,
+  dailyTrend,
 }: {
-  productionData?: BatchChartPoint[];
-  financeData?: FinanceChartPoint[];
+  productRealization: ProductRealizationRow[];
+  dailyTrend: DailyTrendPoint[];
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-12">
@@ -84,7 +48,7 @@ export function ExecutiveCharts({
           </h2>
         </div>
         <p className="mt-0.5 text-xs text-[#475569]">
-          Perbandingan target dan realisasi bulanan produk yang dijual PT SERAYA JANGKOS.
+          Data realisasi produksi aktual berdasarkan batch tercatat pada sistem.
         </p>
 
         <div className="mt-4 overflow-x-auto">
@@ -98,7 +62,7 @@ export function ExecutiveCharts({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">
-              {PRODUCT_REALIZATION.map((row, idx) => {
+              {productRealization.map((row, idx) => {
                 const pct = row.targetKg > 0 ? (row.realisasiKg / row.targetKg) * 100 : 0;
                 return (
                   <tr
@@ -135,12 +99,12 @@ export function ExecutiveCharts({
           </h2>
         </div>
         <p className="mt-0.5 text-xs text-[#475569]">
-          Volume produksi harian (kg) untuk setiap produk olahan jangkos selama 30 hari.
+          Volume produksi harian aktual (kg) per produk selama 30 hari terakhir.
         </p>
 
         <div className="mt-4 h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={DAILY_TREND_30_DAYS} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
+            <LineChart data={dailyTrend} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
               <XAxis
                 dataKey="hari"
