@@ -15,7 +15,8 @@ export default function HomePage() {
       <footer className="border-t border-border bg-white py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-ink-muted sm:flex-row sm:px-6 lg:px-8">
           <p className="font-semibold text-ink">
-            &copy; {new Date().getFullYear()} PT SERAYA JANGKOS — SIM Produksi &amp; Bisnis
+            &copy; {new Date().getFullYear()} PT SERAYA JANGKOS — PowerBy@ Kelompok 2 RPL Management
+
           </p>
         </div>
       </footer>
