@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { UserRole } from "@prisma/client";
 
 const updateUserSchema = z.object({
@@ -15,7 +16,8 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
+  const cookieStore = await cookies();
+  const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
   if (!session || (session.role !== "DIREKTUR" && session.role !== "ADMIN_KEUANGAN")) {
     return NextResponse.json(
       { error: "Hanya Direktur atau Admin Keuangan yang dapat mengubah akun." },
@@ -69,7 +71,8 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
+  const cookieStore = await cookies();
+  const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
   if (!session || session.role !== "DIREKTUR") {
     return NextResponse.json(
       { error: "Hanya Direktur Utama yang dapat menghapus akun." },

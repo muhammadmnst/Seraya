@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getSession, INTERNAL_ROLES } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, verifySessionToken, INTERNAL_ROLES } from "@/lib/auth";
 import { UserRole } from "@prisma/client";
 
 const createUserSchema = z.object({
@@ -13,7 +14,8 @@ const createUserSchema = z.object({
 });
 
 export async function GET() {
-  const user = await getSession();
+  const cookieStore = await cookies();
+  const user = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
   if (!user || !INTERNAL_ROLES.includes(user.role)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -34,7 +36,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const session = await getSession();
+  const cookieStore = await cookies();
+  const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
   if (!session || (session.role !== "DIREKTUR" && session.role !== "ADMIN_KEUANGAN")) {
     return NextResponse.json(
       { error: "Hanya Direktur atau Admin Keuangan yang dapat menambah akun." },
