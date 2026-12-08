@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getSessionUser } from "@/lib/auth";
-import { Role } from "@prisma/client";
+import { getSession } from "@/lib/auth";
+import { UserRole } from "@prisma/client";
 
 const updateUserSchema = z.object({
   name: z.string().min(2).optional(),
-  role: z.nativeEnum(Role).optional(),
+  role: z.nativeEnum(UserRole).optional(),
   password: z.string().min(6).optional(),
 });
 
@@ -15,7 +15,7 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSessionUser();
+  const session = await getSession();
   if (!session || (session.role !== "DIREKTUR" && session.role !== "ADMIN_KEUANGAN")) {
     return NextResponse.json(
       { error: "Hanya Direktur atau Admin Keuangan yang dapat mengubah akun." },
@@ -36,7 +36,7 @@ export async function PATCH(
 
     const updateData: {
       name?: string;
-      role?: Role;
+      role?: UserRole;
       password_hash?: string;
     } = {};
 
@@ -69,7 +69,7 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSessionUser();
+  const session = await getSession();
   if (!session || session.role !== "DIREKTUR") {
     return NextResponse.json(
       { error: "Hanya Direktur Utama yang dapat menghapus akun." },
