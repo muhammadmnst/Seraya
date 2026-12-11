@@ -36,27 +36,6 @@ export function HeroSection() {
                 Lihat Produk
               </a>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-10">
-              <div>
-                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
-                  4
-                </div>
-                <div className="mt-1 text-sm text-[#3F5446]">tujuan usaha</div>
-              </div>
-              <div>
-                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
-                  3
-                </div>
-                <div className="mt-1 text-sm text-[#3F5446]">tahap alur produksi</div>
-              </div>
-              <div>
-                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
-                  4
-                </div>
-                <div className="mt-1 text-sm text-[#3F5446]">produk olahan</div>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-5">
