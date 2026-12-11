@@ -61,8 +61,8 @@ export function DashboardShell({
             <Leaf className="h-4 w-4" />
           </div>
           <div className="leading-tight">
-            <p className="font-[family-name:var(--font-jakarta)] text-sm font-semibold tracking-wider text-white">
-              SERAYA JANGKOS
+            <p className="font-heading text-base font-extrabold tracking-tight text-[#F5F0E4]">
+              SERAYA <span className="text-[#F2A33A]">JANGKOS</span>
             </p>
           </div>
         </div>
