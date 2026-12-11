@@ -33,10 +33,6 @@ export default async function SettingsPage() {
         <h1 className="font-[family-name:var(--font-jakarta)] text-xl font-semibold text-[#0F172A]">
           Pengaturan Akun &amp; Grup Autentikasi
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Kelola akun pengguna internal/supplier serta pengelompokan hak akses pada SIM PT
-          SERAYA JANGKOS.
-        </p>
       </div>
 
       <SettingsClient

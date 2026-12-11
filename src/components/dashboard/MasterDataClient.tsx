@@ -258,9 +258,6 @@ export function MasterDataClient({
           <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
             Master Data Mitra
           </h1>
-          <p className="mt-1 text-sm text-[#475569]">
-            Kelola data pemasok bahan baku jangkos dan pelanggan segmen B2B/B2C.
-          </p>
         </div>
 
         <div className="flex items-center gap-2">

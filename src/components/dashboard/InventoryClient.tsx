@@ -52,12 +52,8 @@ export function InventoryClient({
     <div className="space-y-6">
       <div>
         <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
-          Inventori & Gudang Otomatis
+          Inventori Produk
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Saldo stok bahan baku jangkos dan produk jadi diperbarui otomatis dari timbangan,
-          produksi, dan pengiriman pesanan.
-        </p>
       </div>
 
       {/* Stock Cards */}
@@ -72,7 +68,7 @@ export function InventoryClient({
           <p className="mt-2 text-2xl font-semibold tabular-nums">
             {fmtNum(rawStockKg)} kg
           </p>
-          <p className="mt-1 text-xs text-white/75">Jangkos Sawit (RAW_JANGKOS)</p>
+          <p className="mt-1 text-xs text-white/75">Jangkos Sawit </p>
         </div>
 
         {productStocks.map((p) => (

@@ -132,7 +132,7 @@ export function DashboardShell({
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <p className="font-[family-name:var(--font-jakarta)] text-sm font-semibold text-[#0F172A] sm:text-base">
-              PT SERAYA JANGKOS — Sistem Informasi Manajemen Produksi & Bisnis
+              Sistem Informasi Manajemen Produksi & Bisnis
             </p>
           </div>
 

@@ -95,9 +95,6 @@ export function DeliveryOrdersClient({
         <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
           Jadwal & Persetujuan Delivery Order (DO)
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Setujui pengajuan DO pemasok, tetapkan slot kedatangan, dan pantau status armada.
-        </p>
       </div>
 
       {errorMsg && (

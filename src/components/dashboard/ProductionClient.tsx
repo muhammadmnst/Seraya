@@ -154,10 +154,6 @@ export function ProductionClient({
         <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
           Produksi & Quality Control (IPO)
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Alokasi bahan baku jangkos menjadi produk jadi dengan perhitungan susut kadar air,
-          rendemen, HPP otomatis, dan gerbang QC.
-        </p>
       </div>
 
       {/* Create Batch Form */}
@@ -196,7 +192,7 @@ export function ProductionClient({
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-medium text-[#475569]">
-                  Sumber Bahan Baku (RawMaterialInput)
+                  Sumber Bahan Baku
                 </label>
                 <select
                   required

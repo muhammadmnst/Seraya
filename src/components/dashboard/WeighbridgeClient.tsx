@@ -115,13 +115,8 @@ export function WeighbridgeClient({
     <div className="space-y-6">
       <div>
         <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
-          Timbangan Otomatis (Weighbridge) & Penerimaan Bahan Baku
+          Timbangan & Penerimaan Bahan Baku
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Seluruh berat bahan baku pada <code className="text-xs">RawMaterialInputs</code>{" "}
-          ditangkap otomatis melalui endpoint <code className="text-xs">POST /api/weighbridge/ingest</code>{" "}
-          tanpa input berat manual admin.
-        </p>
       </div>
 
       {/* Simulator / Capture Panel */}

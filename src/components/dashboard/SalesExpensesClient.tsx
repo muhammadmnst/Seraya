@@ -188,10 +188,6 @@ export function SalesExpensesClient({
         <h1 className="font-[family-name:var(--font-jakarta)] text-2xl font-semibold text-[#0F172A]">
           Penjualan B2B/B2C & Biaya Operasional
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Kelola pesanan pelanggan dengan pemotongan stok otomatis serta pencatatan biaya
-          operasional termasuk K3/APD dan insentif KPI.
-        </p>
       </div>
 
       {/* Tabs */}

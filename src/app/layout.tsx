@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PT SERAYA JANGKOS — SIM Produksi & Bisnis",
+  title: "PT SERAYA JANGKOS — Sistem Informasi Manajemen Produksi & Bisnis",
   description:
     "Sistem Informasi Manajemen Produksi & Bisnis end-to-end PT SERAYA JANGKOS — Pengolahan Limbah Tandan Kosong Kelapa Sawit Berbasis Ekonomi Sirkular.",
 };
