@@ -294,7 +294,7 @@ async function main() {
     },
   });
 
-  // 6. Seed ProductionBatch
+  // 6. Seed ProductionBatch for all 4 products
   await prisma.productionBatch.upsert({
     where: { batch_number: 'PROD-2026-0001' },
     update: {},
@@ -310,6 +310,72 @@ async function main() {
       labor_hours: 32.0,
       operational_cost: 1850000.0,
       calculated_hpp_per_unit: 780.0,
+      qc_moisture_ok: true,
+      qc_particle_ok: true,
+      status: 'COMPLETED',
+      supervisor_id: userMap['KEPALA_PRODUKSI'],
+    },
+  });
+
+  await prisma.productionBatch.upsert({
+    where: { batch_number: 'PROD-2026-0002' },
+    update: {},
+    create: {
+      batch_number: 'PROD-2026-0002',
+      raw_input_id: raw1.id,
+      product_id: mulsa.id,
+      allocated_weight_kg: 8000.0,
+      shrinkage_pct: 35.0,
+      net_output_kg: 4960.0,
+      reject_weight_kg: 240.0,
+      yield_pct: 62.0,
+      labor_hours: 20.0,
+      operational_cost: 950000.0,
+      calculated_hpp_per_unit: 490.0,
+      qc_moisture_ok: true,
+      qc_particle_ok: true,
+      status: 'COMPLETED',
+      supervisor_id: userMap['KEPALA_PRODUKSI'],
+    },
+  });
+
+  await prisma.productionBatch.upsert({
+    where: { batch_number: 'PROD-2026-0003' },
+    update: {},
+    create: {
+      batch_number: 'PROD-2026-0003',
+      raw_input_id: raw1.id,
+      product_id: mediaTanam.id,
+      allocated_weight_kg: 6000.0,
+      shrinkage_pct: 58.0,
+      net_output_kg: 2400.0,
+      reject_weight_kg: 120.0,
+      yield_pct: 40.0,
+      labor_hours: 26.0,
+      operational_cost: 1200000.0,
+      calculated_hpp_per_unit: 1050.0,
+      qc_moisture_ok: true,
+      qc_particle_ok: true,
+      status: 'COMPLETED',
+      supervisor_id: userMap['KEPALA_PRODUKSI'],
+    },
+  });
+
+  await prisma.productionBatch.upsert({
+    where: { batch_number: 'PROD-2026-0004' },
+    update: {},
+    create: {
+      batch_number: 'PROD-2026-0004',
+      raw_input_id: raw1.id,
+      product_id: briket.id,
+      allocated_weight_kg: 5000.0,
+      shrinkage_pct: 65.0,
+      net_output_kg: 1600.0,
+      reject_weight_kg: 150.0,
+      yield_pct: 32.0,
+      labor_hours: 28.0,
+      operational_cost: 1500000.0,
+      calculated_hpp_per_unit: 1580.0,
       qc_moisture_ok: true,
       qc_particle_ok: true,
       status: 'COMPLETED',
@@ -386,6 +452,38 @@ async function main() {
       payment_status: 'UNPAID',
       sales_rep_id: userMap['PEMASARAN'],
       order_date: new Date('2026-12-05T14:15:00+07:00'),
+    },
+  });
+
+  await prisma.order.upsert({
+    where: { order_number: 'ORD-2026-0003' },
+    update: {},
+    create: {
+      order_number: 'ORD-2026-0003',
+      customer_id: customer1.id,
+      product_id: mulsa.id,
+      quantity_kg: 3000.0,
+      total_price: 2550000.0,
+      order_status: 'COMPLETED',
+      payment_status: 'PAID',
+      sales_rep_id: userMap['PEMASARAN'],
+      order_date: new Date('2026-12-06T09:00:00+07:00'),
+    },
+  });
+
+  await prisma.order.upsert({
+    where: { order_number: 'ORD-2026-0004' },
+    update: {},
+    create: {
+      order_number: 'ORD-2026-0004',
+      customer_id: customer1.id,
+      product_id: briket.id,
+      quantity_kg: 1000.0,
+      total_price: 2600000.0,
+      order_status: 'COMPLETED',
+      payment_status: 'PAID',
+      sales_rep_id: userMap['PEMASARAN'],
+      order_date: new Date('2026-12-08T11:20:00+07:00'),
     },
   });
 
