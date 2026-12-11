@@ -176,10 +176,11 @@ export function HeroSection() {
               </svg>
 
               <div className="flex flex-wrap justify-center gap-2">
-                {["Kompos", "Mulsa", "Media tanam", "Briket"].map((tag) => (
+                {["Kompos", "Mulsa", "Media tanam", "Briket"].map((tag, idx) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-[#1C4630] px-3.5 py-1.5 text-xs font-medium text-[#F5F0E4]"
+                    style={{ animationDelay: `${idx * 1}s` }}
+                    className="rounded-full bg-[#1C4630] px-3.5 py-1.5 text-xs font-semibold text-[#F5F0E4] transition-transform duration-200 hover:scale-105 animate-[pillWave_4s_ease-in-out_infinite]"
                   >
                     {tag}
                   </span>

@@ -73,3 +73,21 @@ h1, h2, h3, h4 {
     transform: rotate(0deg);
   }
 }
+
+@keyframes pillWave {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    background-color: #1C4630;
+    color: #F5F0E4;
+  }
+  12% {
+    transform: translateY(-4px) scale(1.06);
+    background-color: #F2A33A;
+    color: #12301F;
+  }
+  25% {
+    transform: translateY(0) scale(1);
+    background-color: #1C4630;
+    color: #F5F0E4;
+  }
+}
