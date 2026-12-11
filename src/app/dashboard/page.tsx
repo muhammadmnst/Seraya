@@ -114,13 +114,6 @@ export default async function DashboardPage() {
         <h1 className="font-[family-name:var(--font-jakarta)] text-xl font-semibold text-[#0F172A]">
           Dashboard Eksekutif — {session.name}
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
-          Peran aktif:{" "}
-          <span className="font-medium text-[#0F4C3A]">
-            {ROLE_LABELS[session.role] ?? session.role}
-          </span>
-          . Ringkasan kinerja operasional & finansial PT SERAYA JANGKOS.
-        </p>
       </div>
 
       {/* KPI Cards */}
