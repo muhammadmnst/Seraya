@@ -61,10 +61,9 @@ export function DashboardShell({
             <Leaf className="h-4 w-4" />
           </div>
           <div className="leading-tight">
-            <p className="font-[family-name:var(--font-jakarta)] text-xs font-semibold tracking-wider text-white/80">
-              PT SERAYA JANGKOS
+            <p className="font-[family-name:var(--font-jakarta)] text-sm font-semibold tracking-wider text-white">
+              SERAYA JANGKOS
             </p>
-            <p className="text-[11px] text-white/60">SIM Produksi & Bisnis</p>
           </div>
         </div>
 
@@ -133,7 +132,7 @@ export function DashboardShell({
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <p className="font-[family-name:var(--font-jakarta)] text-sm font-semibold text-[#0F172A] sm:text-base">
-              PT SERAYA JANGKOS — SIM Produksi & Bisnis
+              PT SERAYA JANGKOS — Sistem Informasi Manajemen Produksi & Bisnis
             </p>
           </div>
 
