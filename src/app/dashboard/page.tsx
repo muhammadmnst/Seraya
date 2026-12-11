@@ -125,7 +125,6 @@ export default async function DashboardPage() {
           <p className="mt-2 text-2xl font-semibold text-[#0F172A] tabular-nums">
             {fmtNum(totalRawKg)} kg
           </p>
-          <p className="mt-1 text-xs text-[#52796F]">Otomatis dari WeighbridgeLogs</p>
         </div>
 
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-5">
