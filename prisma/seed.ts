@@ -343,43 +343,101 @@ async function main() {
     });
   }
 
-  // 7. Seed InventoryMovements (idempotent check via reference_code)
-  const existingMovements = await prisma.inventoryMovement.count();
-  if (existingMovements === 0) {
-    await prisma.inventoryMovement.createMany({
-      data: [
-        {
-          item_type: 'RAW_JANGKOS',
-          movement_type: 'IN',
-          quantity_kg: 12250.0,
-          reference_code: 'WB-2026-0001',
-          notes: 'Penerimaan otomatis hasil timbang DO-2026-0001',
-        },
-        {
-          item_type: 'RAW_JANGKOS',
-          movement_type: 'OUT',
-          quantity_kg: 10000.0,
-          reference_code: 'PROD-2026-0001',
-          notes: 'Alokasi bahan baku untuk batch produksi kompos',
-        },
-        {
-          item_type: 'FINISHED_GOOD',
-          product_id: kompos.id,
-          movement_type: 'IN',
-          quantity_kg: 5000.0,
-          reference_code: 'PROD-2026-0001',
-          notes: 'Output lolos QC batch PROD-2026-0001',
-        },
-        {
-          item_type: 'FINISHED_GOOD',
-          product_id: kompos.id,
-          movement_type: 'OUT',
-          quantity_kg: 2000.0,
-          reference_code: 'ORD-2026-0001',
-          notes: 'Pengiriman pesanan B2B PT Agro Lestari Nusantara',
-        },
-      ],
+  // 7. Seed InventoryMovements (idempotent per reference_code)
+  const movementSeeds = [
+    {
+      item_type: 'RAW_JANGKOS' as const,
+      product_id: null,
+      movement_type: 'IN' as const,
+      quantity_kg: 12250.0,
+      reference_code: 'WB-2026-0001',
+      notes: 'Penerimaan otomatis hasil timbang DO-2026-0001',
+    },
+    {
+      item_type: 'RAW_JANGKOS' as const,
+      product_id: null,
+      movement_type: 'OUT' as const,
+      quantity_kg: 10000.0,
+      reference_code: 'PROD-2026-0001',
+      notes: 'Alokasi bahan baku untuk batch produksi kompos',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: kompos.id,
+      movement_type: 'IN' as const,
+      quantity_kg: 5000.0,
+      reference_code: 'PROD-2026-0001',
+      notes: 'Output lolos QC batch PROD-2026-0001 (Kompos Organik)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: kompos.id,
+      movement_type: 'OUT' as const,
+      quantity_kg: 2000.0,
+      reference_code: 'ORD-2026-0001',
+      notes: 'Pengiriman pesanan B2B PT Agro Lestari Nusantara (Kompos Organik)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: mulsa.id,
+      movement_type: 'IN' as const,
+      quantity_kg: 4960.0,
+      reference_code: 'PROD-2026-0002',
+      notes: 'Output lolos QC batch PROD-2026-0002 (Mulsa Tanaman)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: mulsa.id,
+      movement_type: 'OUT' as const,
+      quantity_kg: 3000.0,
+      reference_code: 'ORD-2026-0003',
+      notes: 'Pengiriman pesanan B2B PT Agro Lestari Nusantara (Mulsa Tanaman)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: mediaTanam.id,
+      movement_type: 'IN' as const,
+      quantity_kg: 2400.0,
+      reference_code: 'PROD-2026-0003',
+      notes: 'Output lolos QC batch PROD-2026-0003 (Media Tanam)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: mediaTanam.id,
+      movement_type: 'OUT' as const,
+      quantity_kg: 500.0,
+      reference_code: 'ORD-2026-0002',
+      notes: 'Pengiriman pesanan CV Hijau Makmur Sentosa (Media Tanam)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: briket.id,
+      movement_type: 'IN' as const,
+      quantity_kg: 1600.0,
+      reference_code: 'PROD-2026-0004',
+      notes: 'Output lolos QC batch PROD-2026-0004 (Briket Biomassa)',
+    },
+    {
+      item_type: 'FINISHED_GOOD' as const,
+      product_id: briket.id,
+      movement_type: 'OUT' as const,
+      quantity_kg: 1000.0,
+      reference_code: 'ORD-2026-0004',
+      notes: 'Pengiriman pesanan B2B PT Agro Lestari Nusantara (Briket Biomassa)',
+    },
+  ];
+
+  for (const mv of movementSeeds) {
+    const exists = await prisma.inventoryMovement.findFirst({
+      where: {
+        reference_code: mv.reference_code,
+        movement_type: mv.movement_type,
+        product_id: mv.product_id,
+      },
     });
+    if (!exists) {
+      await prisma.inventoryMovement.create({ data: mv });
+    }
   }
 
   // 8. Seed Orders
