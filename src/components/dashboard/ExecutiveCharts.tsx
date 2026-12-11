@@ -71,7 +71,6 @@ export function ExecutiveCharts({
                   >
                     <td className="px-3 py-2.5">
                       <p className="font-medium text-[#0F172A]">{row.produk}</p>
-                      <p className="text-[11px] text-[#475569]">{row.kategori}</p>
                     </td>
                     <td className="px-3 py-2.5 text-right tabular-nums text-[#475569]">
                       {fmtKg(row.targetKg)}
