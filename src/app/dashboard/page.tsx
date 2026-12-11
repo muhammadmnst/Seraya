@@ -163,23 +163,6 @@ export default async function DashboardPage() {
 
       {/* Charts */}
       <ExecutiveCharts productRealization={productRealization} dailyTrend={dailyTrend} />
-
-      {/* Quick Links */}
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {QUICK_MODULES.map((mod) => {
-          const Icon = mod.icon;
-          return (
-            <Link
-              key={mod.href}
-              href={mod.href}
-              className="flex items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-white p-3.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-[#0F4C3A] hover:text-[#0F4C3A]"
-            >
-              <Icon className="h-4 w-4 shrink-0 text-[#0F4C3A]" />
-              <span className="truncate">{mod.title}</span>
-            </Link>
-          );
-        })}
-      </div>
     </div>
   );
 }
