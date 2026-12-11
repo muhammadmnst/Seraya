@@ -40,24 +40,24 @@ export function LoginSection() {
   }
 
   return (
-    <section id="login" className="bg-surface-muted py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-lg rounded-2xl border border-border bg-white p-6 lg:p-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F4C3A] text-white">
+    <section id="login" className="bg-[#F5F0E4] py-12">
+      <div className="mx-auto max-w-[1232px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#12301F]/10 bg-white p-7 shadow-sm lg:p-9">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#12301F] text-[#F2A33A]">
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#52796F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#3E6B52]">
                 Akses Workspace
               </p>
-              <h2 className="font-heading text-2xl font-semibold leading-[1.2] text-ink">
+              <h2 className="font-heading text-2xl font-extrabold leading-[1.15] text-[#12301F]">
                 Masuk ke SIM
               </h2>
             </div>
           </div>
 
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-3.5 text-sm leading-relaxed text-[#3F5446]">
             Masuk menggunakan akun internal PT SERAYA JANGKOS atau akun mitra Supplier.
           </p>
 
@@ -88,7 +88,7 @@ export function LoginSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@serayajangkos.co.id"
-                className="mt-1.5 block w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-[#0F4C3A] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]/20"
+                className="mt-1.5 block w-full rounded-2xl border border-[#12301F]/15 bg-[#F5F0E4]/40 px-4 py-3 text-sm text-[#12301F] placeholder:text-[#3F5446]/60 focus:border-[#12301F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#12301F]/15"
               />
             </div>
 
@@ -108,14 +108,14 @@ export function LoginSection() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1.5 block w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-[#0F4C3A] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]/20"
+                className="mt-1.5 block w-full rounded-2xl border border-[#12301F]/15 bg-[#F5F0E4]/40 px-4 py-3 text-sm text-[#12301F] placeholder:text-[#3F5446]/60 focus:border-[#12301F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#12301F]/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0F4C3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B3B2D] disabled:cursor-not-allowed disabled:opacity-70"
+              className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#12301F] px-6 py-3 text-sm font-bold text-[#F5F0E4] transition-colors hover:bg-[#1C4630] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? (
                 <>
