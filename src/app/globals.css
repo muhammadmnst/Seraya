@@ -4,14 +4,14 @@
   --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #0F4C3A;
-  --color-secondary: #52796F;
-  --color-accent: #B45309;
+  --color-primary: #12301F;
+  --color-secondary: #3E6B52;
+  --color-accent: #F2A33A;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F8FAFC;
-  --color-ink: #0F172A;
-  --color-ink-muted: #475569;
-  --color-border: #E2E8F0;
+  --color-surface-muted: #F5F0E4;
+  --color-ink: #12301F;
+  --color-ink-muted: #3F5446;
+  --color-border: #D9D3C3;
 }
 
 :root {

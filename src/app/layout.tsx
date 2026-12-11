@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Poppins, Open_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
 
-const openSans = Open_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans-body",
@@ -30,9 +30,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${poppins.variable} ${openSans.variable}`}
+      className={`${bricolage.variable} ${inter.variable} scroll-smooth`}
     >
-      <body className="bg-surface-muted text-ink font-sans antialiased">
+      <body className="bg-[#F5F0E4] text-[#12301F] font-sans antialiased">
         {children}
       </body>
     </html>

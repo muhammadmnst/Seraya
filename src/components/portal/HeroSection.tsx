@@ -3,73 +3,189 @@ import { ArrowRight, Recycle } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#0F4C3A] via-[#135944] to-[#0B382B] text-white">
-      {/* Local geometric circular-economy SVG motif (no external image hotlinks) */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-15"
-        aria-hidden="true"
-      >
-        <svg
-          className="h-full w-full"
-          viewBox="0 0 1440 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <circle
-            cx="1160"
-            cy="280"
-            r="260"
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-            strokeDasharray="10 10"
-          />
-          <circle cx="1160" cy="280" r="180" stroke="#52796F" strokeWidth="2" />
-          <circle cx="1160" cy="280" r="96" stroke="#FFFFFF" strokeWidth="1.5" />
-          <path
-            d="M1160 120C1215 170 1245 230 1245 280C1245 330 1215 390 1160 440C1105 390 1075 330 1075 280C1075 230 1105 170 1160 120Z"
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M1000 280C1050 225 1110 195 1160 195C1210 195 1270 225 1320 280C1270 335 1210 365 1160 365C1110 365 1050 335 1000 280Z"
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-          />
-        </svg>
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white/95">
-              <Recycle className="h-4 w-4 text-emerald-200" aria-hidden="true" />
+    <section className="bg-[#F5F0E4] text-[#12301F]">
+      <div className="mx-auto max-w-[1232px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#E3EBCB] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#12301F]">
+              <Recycle className="h-4 w-4 text-[#3E6B52]" aria-hidden="true" />
               <span>Ekonomi Sirkular Limbah Kelapa Sawit</span>
             </div>
 
-            <h1 className="mt-6 font-heading text-[32px] font-semibold leading-[1.2] tracking-tight text-white sm:text-[40px]">
-              Dari Jangkos Hari Ini, Untuk Lingkungan yang Lebih Baik
+            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.02em] text-[#12301F] sm:text-5xl lg:text-[56px]">
+              Dari Jangkos Hari Ini, Untuk Lingkungan yang Lebih Baik.
             </h1>
 
-            <p className="mt-4 max-w-prose text-base leading-relaxed text-emerald-50/90 sm:text-lg">
-              Jangkos Bernilai, Lingkungan Lestari, Masa Depan Berseri bersama SERAYA.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3F5446] sm:text-lg">
+              PT SERAYA JANGKOS mengolah tandan kosong kelapa sawit menjadi produk bernilai ekonomi
+              dan ramah lingkungan berbasis ekonomi sirkular.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/login"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F4C3A] transition-colors hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#12301F] px-7 py-3 text-sm font-bold text-[#F5F0E4] transition-colors hover:bg-[#1C4630] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A33A]"
               >
                 <span>Masuk SIM</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#produk"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#12301F] px-7 py-3 text-sm font-bold text-[#12301F] transition-colors hover:bg-[#12301F]/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12301F]"
               >
                 Lihat Produk
               </a>
             </div>
+
+            <div className="mt-10 flex flex-wrap gap-10">
+              <div>
+                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
+                  4
+                </div>
+                <div className="mt-1 text-sm text-[#3F5446]">tujuan usaha</div>
+              </div>
+              <div>
+                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
+                  3
+                </div>
+                <div className="mt-1 text-sm text-[#3F5446]">tahap alur produksi</div>
+              </div>
+              <div>
+                <div className="font-heading text-[40px] font-extrabold leading-none text-[#12301F]">
+                  4
+                </div>
+                <div className="mt-1 text-sm text-[#3F5446]">produk olahan</div>
+              </div>
+            </div>
           </div>
+
+          <div className="lg:col-span-5">
+            <div className="flex flex-col items-center gap-4 rounded-[40px] bg-[#12301F] p-8 text-[#F5F0E4]">
+              <svg
+                viewBox="0 0 360 330"
+                className="w-full max-w-[360px]"
+                role="img"
+                aria-label="Siklus sirkular: pasokan jangkos, pengolahan, distribusi, kembali ke kebun"
+              >
+                <circle
+                  cx="180"
+                  cy="165"
+                  r="110"
+                  fill="none"
+                  stroke="#3E6B52"
+                  strokeWidth="2"
+                  strokeDasharray="4 8"
+                />
+                <circle cx="180" cy="165" r="62" fill="#1C4630" />
+                <text
+                  x="180"
+                  y="160"
+                  textAnchor="middle"
+                  fill="#F2A33A"
+                  fontFamily="var(--font-heading), sans-serif"
+                  fontWeight="800"
+                  fontSize="22"
+                >
+                  Sirkular
+                </text>
+                <text
+                  x="180"
+                  y="182"
+                  textAnchor="middle"
+                  fill="#CFE0C4"
+                  fontFamily="var(--font-sans), sans-serif"
+                  fontSize="12"
+                >
+                  tanpa limbah
+                </text>
+
+                <circle cx="180" cy="55" r="28" fill="#F2A33A" />
+                <text
+                  x="180"
+                  y="60"
+                  textAnchor="middle"
+                  fill="#12301F"
+                  fontFamily="var(--font-heading), sans-serif"
+                  fontWeight="800"
+                  fontSize="16"
+                >
+                  01
+                </text>
+
+                <circle cx="275" cy="220" r="28" fill="#CFE0C4" />
+                <text
+                  x="275"
+                  y="225"
+                  textAnchor="middle"
+                  fill="#12301F"
+                  fontFamily="var(--font-heading), sans-serif"
+                  fontWeight="800"
+                  fontSize="16"
+                >
+                  02
+                </text>
+
+                <circle cx="85" cy="220" r="28" fill="#E9856B" />
+                <text
+                  x="85"
+                  y="225"
+                  textAnchor="middle"
+                  fill="#12301F"
+                  fontFamily="var(--font-heading), sans-serif"
+                  fontWeight="800"
+                  fontSize="16"
+                >
+                  03
+                </text>
+
+                <text
+                  x="180"
+                  y="18"
+                  textAnchor="middle"
+                  fill="#F5F0E4"
+                  fontFamily="var(--font-sans), sans-serif"
+                  fontWeight="600"
+                  fontSize="13"
+                >
+                  Pasokan
+                </text>
+                <text
+                  x="300"
+                  y="272"
+                  textAnchor="middle"
+                  fill="#F5F0E4"
+                  fontFamily="var(--font-sans), sans-serif"
+                  fontWeight="600"
+                  fontSize="13"
+                >
+                  Pengolahan
+                </text>
+                <text
+                  x="60"
+                  y="272"
+                  textAnchor="middle"
+                  fill="#F5F0E4"
+                  fontFamily="var(--font-sans), sans-serif"
+                  fontWeight="600"
+                  fontSize="13"
+                >
+                  Distribusi
+                </text>
+              </svg>
+
+              <div className="flex flex-wrap justify-center gap-2">
+                {["Kompos", "Mulsa", "Media tanam", "Briket"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-[#1C4630] px-3.5 py-1.5 text-xs font-medium text-[#F5F0E4]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

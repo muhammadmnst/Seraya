@@ -58,7 +58,7 @@ export function LoginSection() {
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-            Masuk menggunakan akun internal PT SERAYA JANGKOS atau akun mitra Supplier PKS.
+            Masuk menggunakan akun internal PT SERAYA JANGKOS atau akun mitra Supplier.
           </p>
 
           {error && (

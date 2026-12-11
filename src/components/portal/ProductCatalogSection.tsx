@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Flame, Layers, Leaf, Package, Sprout } from "lucide-react";
+import { Package } from "lucide-react";
 
 type ProductPhase = "ALL" | "FASE_1" | "FASE_2";
 
@@ -14,9 +14,7 @@ interface ProductItem {
   description: string;
   pricePerKg: string;
   packSizeKg: string;
-  yieldEstimate?: string;
   image: string;
-  icon: typeof Leaf;
 }
 
 const PRODUCTS: ProductItem[] = [
@@ -31,7 +29,6 @@ const PRODUCTS: ProductItem[] = [
     pricePerKg: "Rp 1.250",
     packSizeKg: "50 kg",
     image: "/images/products/kompos-organik.jpg",
-    icon: Sprout,
   },
   {
     id: "mulsa-tanaman",
@@ -43,9 +40,7 @@ const PRODUCTS: ProductItem[] = [
       "Serat jangkos tercacah untuk menjaga kelembapan tanah, menekan pertumbuhan gulma, dan melindungi perakaran kelapa sawit.",
     pricePerKg: "Rp 850",
     packSizeKg: "40 kg",
-    yieldEstimate: "62%",
     image: "/images/products/mulsa-tanaman.jpg",
-    icon: Layers,
   },
   {
     id: "media-tanam",
@@ -57,9 +52,7 @@ const PRODUCTS: ProductItem[] = [
       "Campuran jangkos terkompos dengan porositas optimal untuk pembibitan kelapa sawit (nursery) dan tanaman hortikultura.",
     pricePerKg: "Rp 1.800",
     packSizeKg: "25 kg",
-    yieldEstimate: "40%",
     image: "/images/products/media-tanam.jpg",
-    icon: Leaf,
   },
   {
     id: "briket-biomassa",
@@ -71,9 +64,7 @@ const PRODUCTS: ProductItem[] = [
       "Bahan bakar padat bernilai kalor tinggi dari serat jangkos kering sebagai substitusi batu bara untuk boiler industri.",
     pricePerKg: "Rp 2.600",
     packSizeKg: "20 kg",
-    yieldEstimate: "32%",
     image: "/images/products/briket-biomassa.jpg",
-    icon: Flame,
   },
 ];
 
@@ -92,20 +83,16 @@ export function ProductCatalogSection() {
       : PRODUCTS.filter((product) => product.phase === activeFilter);
 
   return (
-    <section id="produk" className="bg-white py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="produk" className="bg-[#12301F] py-20 text-[#F5F0E4]">
+      <div className="mx-auto max-w-[1232px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#52796F]">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#CFE0C4]">
               Katalog Produk
             </p>
-            <h2 className="mt-1 font-heading text-2xl font-semibold leading-[1.2] text-ink">
-              Produk Olahan Jangkos PT SERAYA JANGKOS
+            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] text-[#F5F0E4] sm:text-5xl">
+              Produk olahan jangkos
             </h2>
-            <p className="mt-2 max-w-prose text-base text-ink-muted">
-              Solusi agribisnis dan energi terbarukan dengan spesifikasi terukur untuk kebutuhan
-              perkebunan B2B maupun ekspansi pasar.
-            </p>
           </div>
 
           <div
@@ -122,12 +109,10 @@ export function ProductCatalogSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C3A] ${
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A33A] ${
                     isActive
-                      ? tab.key === "FASE_2"
-                        ? "bg-[#B45309] text-white"
-                        : "bg-[#0F4C3A] text-white"
-                      : "border border-border bg-surface-muted text-ink-muted hover:bg-white hover:text-ink"
+                      ? "bg-[#F2A33A] text-[#12301F]"
+                      : "bg-[#1C4630] text-[#CFE0C4] hover:bg-[#265B3F] hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -138,19 +123,15 @@ export function ProductCatalogSection() {
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-border bg-surface-muted p-10 text-center">
-            <Package className="mx-auto h-10 w-10 text-ink-muted" aria-hidden="true" />
-            <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
+          <div className="mt-10 rounded-[28px] border border-dashed border-[#3E6B52] bg-[#1C4630]/50 p-10 text-center">
+            <Package className="mx-auto h-10 w-10 text-[#CFE0C4]" aria-hidden="true" />
+            <h3 className="mt-4 font-heading text-lg font-semibold text-[#F5F0E4]">
               Produk tidak ditemukan pada kategori ini
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-              Pilih filter &ldquo;Semua Produk&rdquo; untuk melihat seluruh katalog produk olahan
-              jangkos PT SERAYA JANGKOS.
-            </p>
             <button
               type="button"
               onClick={() => setActiveFilter("ALL")}
-              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0F4C3A] px-5 text-sm font-semibold text-white hover:bg-[#0B3B2D]"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F2A33A] px-6 text-sm font-bold text-[#12301F]"
             >
               Tampilkan Semua Produk
             </button>
@@ -158,16 +139,15 @@ export function ProductCatalogSection() {
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {filteredProducts.map((product) => {
-              const Icon = product.icon;
               const isPhase2 = product.phase === "FASE_2";
 
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-[24px] bg-[#F5F0E4] p-5 text-[#12301F] transition-transform duration-300 hover:-translate-y-1.5"
                 >
                   <div>
-                    <div className="mb-4 overflow-hidden rounded-xl border border-border/70 bg-surface-muted">
+                    <div className="mb-4 overflow-hidden rounded-2xl bg-[#E3EBCB]">
                       <img
                         src={product.image}
                         alt={product.name}
@@ -175,42 +155,37 @@ export function ProductCatalogSection() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
-                          isPhase2
-                            ? "bg-[#B45309] text-white"
-                            : "bg-[#0F4C3A]/10 text-[#0F4C3A]"
-                        }`}
-                      >
-                        {product.phaseLabel}
-                      </span>
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-muted text-[#0F4C3A]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+                        isPhase2
+                          ? "bg-[#F2A33A] text-[#12301F]"
+                          : "bg-[#E3EBCB] text-[#12301F]"
+                      }`}
+                    >
+                      {product.phaseLabel}
+                    </span>
 
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#52796F]">
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#3E6B52]">
                       {product.category}
                     </p>
-                    <h3 className="mt-1 font-heading text-lg font-semibold leading-snug text-ink">
+                    <h3 className="mt-1 font-heading text-lg font-bold leading-snug text-[#12301F]">
                       {product.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    <p className="mt-2 text-sm leading-relaxed text-[#3F5446]">
                       {product.description}
                     </p>
                   </div>
 
-                  <dl className="mt-6 space-y-2 border-t border-border pt-4 text-sm">
+                  <dl className="mt-5 space-y-2 border-t border-[#12301F]/10 pt-4 text-sm">
                     <div className="flex items-center justify-between">
-                      <dt className="text-ink-muted">Harga Referensi</dt>
-                      <dd className="font-semibold tabular-nums text-ink">
+                      <dt className="text-[#3F5446]">Harga Referensi</dt>
+                      <dd className="font-bold tabular-nums text-[#12301F]">
                         {product.pricePerKg} / kg
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-ink-muted">Kemasan Standar</dt>
-                      <dd className="font-semibold tabular-nums text-ink">
+                      <dt className="text-[#3F5446]">Kemasan Standar</dt>
+                      <dd className="font-bold tabular-nums text-[#12301F]">
                         {product.packSizeKg}
                       </dd>
                     </div>
