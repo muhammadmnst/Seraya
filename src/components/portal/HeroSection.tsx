@@ -86,44 +86,59 @@ export function HeroSection() {
                   tanpa limbah
                 </text>
 
-                <circle cx="180" cy="55" r="28" fill="#F2A33A" />
-                <text
-                  x="180"
-                  y="60"
-                  textAnchor="middle"
-                  fill="#12301F"
-                  fontFamily="var(--font-heading), sans-serif"
-                  fontWeight="800"
-                  fontSize="16"
+                <g
+                  style={{ transformOrigin: "180px 55px", animationDelay: "0s" }}
+                  className="animate-[nodePopGlow_3.6s_ease-in-out_infinite]"
                 >
-                  01
-                </text>
+                  <circle cx="180" cy="55" r="28" fill="#F2A33A" />
+                  <text
+                    x="180"
+                    y="60"
+                    textAnchor="middle"
+                    fill="#12301F"
+                    fontFamily="var(--font-heading), sans-serif"
+                    fontWeight="800"
+                    fontSize="16"
+                  >
+                    01
+                  </text>
+                </g>
 
-                <circle cx="275" cy="220" r="28" fill="#CFE0C4" />
-                <text
-                  x="275"
-                  y="225"
-                  textAnchor="middle"
-                  fill="#12301F"
-                  fontFamily="var(--font-heading), sans-serif"
-                  fontWeight="800"
-                  fontSize="16"
+                <g
+                  style={{ transformOrigin: "275px 220px", animationDelay: "1.2s" }}
+                  className="animate-[nodeFloat_3.6s_ease-in-out_infinite]"
                 >
-                  02
-                </text>
+                  <circle cx="275" cy="220" r="28" fill="#CFE0C4" />
+                  <text
+                    x="275"
+                    y="225"
+                    textAnchor="middle"
+                    fill="#12301F"
+                    fontFamily="var(--font-heading), sans-serif"
+                    fontWeight="800"
+                    fontSize="16"
+                  >
+                    02
+                  </text>
+                </g>
 
-                <circle cx="85" cy="220" r="28" fill="#E9856B" />
-                <text
-                  x="85"
-                  y="225"
-                  textAnchor="middle"
-                  fill="#12301F"
-                  fontFamily="var(--font-heading), sans-serif"
-                  fontWeight="800"
-                  fontSize="16"
+                <g
+                  style={{ transformOrigin: "85px 220px", animationDelay: "2.4s" }}
+                  className="animate-[nodeTilt_3.6s_ease-in-out_infinite]"
                 >
-                  03
-                </text>
+                  <circle cx="85" cy="220" r="28" fill="#E9856B" />
+                  <text
+                    x="85"
+                    y="225"
+                    textAnchor="middle"
+                    fill="#12301F"
+                    fontFamily="var(--font-heading), sans-serif"
+                    fontWeight="800"
+                    fontSize="16"
+                  >
+                    03
+                  </text>
+                </g>
 
                 <text
                   x="180"
