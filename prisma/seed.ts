@@ -294,94 +294,54 @@ async function main() {
     },
   });
 
-  // 6. Seed ProductionBatch for all 4 products
-  await prisma.productionBatch.upsert({
-    where: { batch_number: 'PROD-2026-0001' },
-    update: {},
-    create: {
-      batch_number: 'PROD-2026-0001',
-      raw_input_id: raw1.id,
-      product_id: kompos.id,
-      allocated_weight_kg: 10000.0,
-      shrinkage_pct: 48.0,
-      net_output_kg: 5000.0,
-      reject_weight_kg: 200.0,
-      yield_pct: 50.0,
-      labor_hours: 32.0,
-      operational_cost: 1850000.0,
-      calculated_hpp_per_unit: 780.0,
-      qc_moisture_ok: true,
-      qc_particle_ok: true,
-      status: 'COMPLETED',
-      supervisor_id: userMap['KEPALA_PRODUKSI'],
-    },
-  });
+  // 6. Seed ProductionBatch for all 4 products across multiple days (30-day trend)
+  const daysAgo = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    d.setHours(10, 0, 0, 0);
+    return d;
+  };
 
-  await prisma.productionBatch.upsert({
-    where: { batch_number: 'PROD-2026-0002' },
-    update: {},
-    create: {
-      batch_number: 'PROD-2026-0002',
-      raw_input_id: raw1.id,
-      product_id: mulsa.id,
-      allocated_weight_kg: 8000.0,
-      shrinkage_pct: 35.0,
-      net_output_kg: 4960.0,
-      reject_weight_kg: 240.0,
-      yield_pct: 62.0,
-      labor_hours: 20.0,
-      operational_cost: 950000.0,
-      calculated_hpp_per_unit: 490.0,
-      qc_moisture_ok: true,
-      qc_particle_ok: true,
-      status: 'COMPLETED',
-      supervisor_id: userMap['KEPALA_PRODUKSI'],
-    },
-  });
+  const batchSeeds = [
+    { batch_number: 'PROD-2026-0001', product_id: kompos.id, allocated: 10000, shrink: 48, net: 5000, reject: 200, yieldPct: 50, hpp: 780, days: 25 },
+    { batch_number: 'PROD-2026-0002', product_id: mulsa.id, allocated: 8000, shrink: 35, net: 4960, reject: 240, yieldPct: 62, hpp: 490, days: 22 },
+    { batch_number: 'PROD-2026-0003', product_id: mediaTanam.id, allocated: 6000, shrink: 58, net: 2400, reject: 120, yieldPct: 40, hpp: 1050, days: 19 },
+    { batch_number: 'PROD-2026-0004', product_id: briket.id, allocated: 5000, shrink: 65, net: 1600, reject: 150, yieldPct: 32, hpp: 1580, days: 16 },
+    { batch_number: 'PROD-2026-0005', product_id: kompos.id, allocated: 9000, shrink: 47, net: 4600, reject: 170, yieldPct: 51, hpp: 760, days: 13 },
+    { batch_number: 'PROD-2026-0006', product_id: mulsa.id, allocated: 7500, shrink: 36, net: 4650, reject: 150, yieldPct: 62, hpp: 485, days: 10 },
+    { batch_number: 'PROD-2026-0007', product_id: mediaTanam.id, allocated: 7000, shrink: 57, net: 2850, reject: 160, yieldPct: 41, hpp: 1020, days: 7 },
+    { batch_number: 'PROD-2026-0008', product_id: briket.id, allocated: 6000, shrink: 64, net: 2040, reject: 120, yieldPct: 34, hpp: 1540, days: 5 },
+    { batch_number: 'PROD-2026-0009', product_id: kompos.id, allocated: 11000, shrink: 46, net: 5720, reject: 220, yieldPct: 52, hpp: 750, days: 3 },
+    { batch_number: 'PROD-2026-0010', product_id: mulsa.id, allocated: 8500, shrink: 34, net: 5440, reject: 170, yieldPct: 64, hpp: 475, days: 2 },
+    { batch_number: 'PROD-2026-0011', product_id: mediaTanam.id, allocated: 7500, shrink: 56, net: 3150, reject: 150, yieldPct: 42, hpp: 1010, days: 1 },
+    { batch_number: 'PROD-2026-0012', product_id: briket.id, allocated: 6500, shrink: 63, net: 2275, reject: 130, yieldPct: 35, hpp: 1520, days: 0 },
+  ];
 
-  await prisma.productionBatch.upsert({
-    where: { batch_number: 'PROD-2026-0003' },
-    update: {},
-    create: {
-      batch_number: 'PROD-2026-0003',
-      raw_input_id: raw1.id,
-      product_id: mediaTanam.id,
-      allocated_weight_kg: 6000.0,
-      shrinkage_pct: 58.0,
-      net_output_kg: 2400.0,
-      reject_weight_kg: 120.0,
-      yield_pct: 40.0,
-      labor_hours: 26.0,
-      operational_cost: 1200000.0,
-      calculated_hpp_per_unit: 1050.0,
-      qc_moisture_ok: true,
-      qc_particle_ok: true,
-      status: 'COMPLETED',
-      supervisor_id: userMap['KEPALA_PRODUKSI'],
-    },
-  });
-
-  await prisma.productionBatch.upsert({
-    where: { batch_number: 'PROD-2026-0004' },
-    update: {},
-    create: {
-      batch_number: 'PROD-2026-0004',
-      raw_input_id: raw1.id,
-      product_id: briket.id,
-      allocated_weight_kg: 5000.0,
-      shrinkage_pct: 65.0,
-      net_output_kg: 1600.0,
-      reject_weight_kg: 150.0,
-      yield_pct: 32.0,
-      labor_hours: 28.0,
-      operational_cost: 1500000.0,
-      calculated_hpp_per_unit: 1580.0,
-      qc_moisture_ok: true,
-      qc_particle_ok: true,
-      status: 'COMPLETED',
-      supervisor_id: userMap['KEPALA_PRODUKSI'],
-    },
-  });
+  for (const b of batchSeeds) {
+    const dt = daysAgo(b.days);
+    await prisma.productionBatch.upsert({
+      where: { batch_number: b.batch_number },
+      update: { created_at: dt },
+      create: {
+        batch_number: b.batch_number,
+        raw_input_id: raw1.id,
+        product_id: b.product_id,
+        allocated_weight_kg: b.allocated,
+        shrinkage_pct: b.shrink,
+        net_output_kg: b.net,
+        reject_weight_kg: b.reject,
+        yield_pct: b.yieldPct,
+        labor_hours: 24.0,
+        operational_cost: 1250000.0,
+        calculated_hpp_per_unit: b.hpp,
+        qc_moisture_ok: true,
+        qc_particle_ok: true,
+        status: 'COMPLETED',
+        supervisor_id: userMap['KEPALA_PRODUKSI'],
+        created_at: dt,
+      },
+    });
+  }
 
   // 7. Seed InventoryMovements (idempotent check via reference_code)
   const existingMovements = await prisma.inventoryMovement.count();
