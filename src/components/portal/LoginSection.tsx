@@ -48,11 +48,8 @@ export function LoginSection() {
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#3E6B52]">
-                Akses Workspace
-              </p>
               <h2 className="font-heading text-2xl font-extrabold leading-[1.15] text-[#12301F]">
-                Masuk ke SIM
+                Silahkan Login
               </h2>
             </div>
           </div>
