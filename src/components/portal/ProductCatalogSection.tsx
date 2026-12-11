@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Package } from "lucide-react";
+import { ScrollReveal } from "@/components/portal/ScrollReveal";
 
 type ProductPhase = "ALL" | "FASE_1" | "FASE_2";
 
@@ -138,14 +139,14 @@ export function ProductCatalogSection() {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {filteredProducts.map((product) => {
+            {filteredProducts.map((product, idx) => {
               const isPhase2 = product.phase === "FASE_2";
 
               return (
-                <article
-                  key={product.id}
-                  className="group flex flex-col justify-between rounded-[24px] bg-[#F5F0E4] p-5 text-[#12301F] transition-transform duration-300 hover:-translate-y-1.5"
-                >
+                <ScrollReveal key={product.id} delayMs={idx * 90} className="h-full">
+                  <article
+                    className="group flex h-full flex-col justify-between rounded-[24px] bg-[#F5F0E4] p-5 text-[#12301F] transition-transform duration-300 hover:-translate-y-1.5"
+                  >
                   <div>
                     <div className="mb-4 overflow-hidden rounded-2xl bg-[#E3EBCB]">
                       <img
@@ -190,7 +191,8 @@ export function ProductCatalogSection() {
                       </dd>
                     </div>
                   </dl>
-                </article>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>

@@ -54,8 +54,16 @@ export function HeroSection() {
                   stroke="#3E6B52"
                   strokeWidth="2"
                   strokeDasharray="4 8"
+                  style={{ transformOrigin: "180px 165px" }}
+                  className="animate-[spin_28s_linear_infinite]"
                 />
-                <circle cx="180" cy="165" r="62" fill="#1C4630" />
+                <circle
+                  cx="180"
+                  cy="165"
+                  r="62"
+                  fill="#1C4630"
+                  className="animate-pulse"
+                />
                 <text
                   x="180"
                   y="160"

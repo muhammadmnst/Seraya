@@ -1,3 +1,5 @@
+import { ScrollReveal } from "@/components/portal/ScrollReveal";
+
 const TUJUAN_USAHA = [
   {
     number: "1",
@@ -87,23 +89,24 @@ export function CompanyProfileSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TUJUAN_USAHA.map((item) => (
-              <div
-                key={item.number}
-                className={`rounded-[28px] p-7 transition-transform duration-300 hover:-translate-y-1 ${item.cardClass}`}
-              >
+            {TUJUAN_USAHA.map((item, idx) => (
+              <ScrollReveal key={item.number} delayMs={idx * 90}>
                 <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl font-heading text-xl font-extrabold ${item.badgeClass}`}
+                  className={`h-full rounded-[28px] p-7 transition-transform duration-300 hover:-translate-y-1 ${item.cardClass}`}
                 >
-                  {item.number}
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl font-heading text-xl font-extrabold ${item.badgeClass}`}
+                  >
+                    {item.number}
+                  </div>
+                  <h3 className="mt-5 font-heading text-xl font-bold leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className={`mt-2 text-sm leading-relaxed ${item.descClass}`}>
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="mt-5 font-heading text-xl font-bold leading-snug">
-                  {item.title}
-                </h3>
-                <p className={`mt-2 text-sm leading-relaxed ${item.descClass}`}>
-                  {item.description}
-                </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -121,21 +124,21 @@ export function CompanyProfileSection() {
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {VALUE_CHAIN_STEPS.map((item, index) => (
-              <div
-                key={item.step}
-                style={{ animationDelay: `${index * 120}ms` }}
-                className={`border-t-[6px] pt-5 transition-transform duration-300 hover:-translate-y-1.5 animate-[fadeSlideUp_0.5s_ease-out_both] ${item.borderClass}`}
-              >
-                <div className={`font-heading text-[56px] font-extrabold leading-none ${item.numClass}`}>
-                  {item.step}
+              <ScrollReveal key={item.step} delayMs={index * 120}>
+                <div
+                  className={`border-t-[6px] pt-5 transition-transform duration-300 hover:-translate-y-1.5 ${item.borderClass}`}
+                >
+                  <div className={`font-heading text-[56px] font-extrabold leading-none ${item.numClass}`}>
+                    {item.step}
+                  </div>
+                  <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-[#12301F]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#3F5446] sm:text-base">
+                    {item.detail}
+                  </p>
                 </div>
-                <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-[#12301F]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#3F5446] sm:text-base">
-                  {item.detail}
-                </p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
