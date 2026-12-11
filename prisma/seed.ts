@@ -201,7 +201,7 @@ async function main() {
     },
   });
 
-  await prisma.product.upsert({
+  const briket = await prisma.product.upsert({
     where: { sku: 'SRY-BRK-04' },
     update: {},
     create: {
